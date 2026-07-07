@@ -1,0 +1,48 @@
+/* Google Fonts – must come before other rules */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* Tailwind CSS v4 – import the framework */
+@import "tailwindcss";
+
+/* Custom theme tokens for ELVORA */
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --color-brand: #1a1a1a;
+  --color-accent: #b8956c;
+  --color-accent-light: #d4b896;
+  --color-cream: #faf8f5;
+  --color-warm: #f5f0eb;
+  --color-summer: #e8a87c;
+  --color-winter: #6b8cce;
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: var(--color-brand);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Smooth page transitions */
+.page-enter {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar for a polished look */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-warm); }
+::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 3px; }
+
+/* Dark mode overrides */
+.dark body,
+.dark {
+  background-color: #111111;
+  color: #f5f5f5;
+}
